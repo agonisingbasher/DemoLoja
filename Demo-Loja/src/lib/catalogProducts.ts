@@ -78,13 +78,6 @@ export const catalogProducts = [
     category_id: 'acessorios', stock: 25, rating: 4.4, featured: false, created_at: new Date().toISOString(),
   },
   {
-    id: 'local-ssd-samsung-1tb', name: 'SSD NVMe 1 TB', description: 'Armazenamento SSD NVMe para upgrade de computador compatível.',
-    details: 'Unidade de armazenamento de estado sólido no formato M.2 NVMe. Verifique a compatibilidade da placa-mãe antes da compra.',
-    features: ['Capacidade de 1 TB', 'Formato M.2 NVMe', 'Sem partes móveis', 'Upgrade de armazenamento'],
-    price: 429.90, original_price: 499.90, image_url: import.meta.env.BASE_URL + 'images/ssd.svg',
-    category_id: 'acessorios', stock: 11, rating: 4.8, featured: false, created_at: new Date().toISOString(),
-  },
-  {
     id: 'local-webcam-logitech', name: 'Webcam Full HD', description: 'Webcam para chamadas, aulas e transmissões ao vivo.',
     details: 'Webcam USB para videochamadas, aulas remotas e transmissões. A qualidade final depende da iluminação e do software utilizado.',
     features: ['Vídeo Full HD', 'Conexão USB', 'Microfone integrado', 'Clipe para monitor'],

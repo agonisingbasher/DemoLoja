@@ -93,12 +93,43 @@ function purgeExpiredDemoData(){
 }
 purgeExpiredDemoData();
 
+// Keep the PC builder SKU and migrate references from earlier demo sessions.
+const retiredSsd = 'local-ssd-samsung-1tb';
+const builderSsd = 'pc-ssd-1tb';
+const currentId = (id: string) => id === retiredSsd ? builderSsd : id;
+
+function restoreCart(): CartLine[] {
+  const lines = readStorage<CartLine[]>(CART_KEY, []);
+  if (!lines.some(line => line.productId === retiredSsd)) return lines;
+  const quantities = new Map<string, number>();
+  for (const line of lines) {
+    const id = currentId(line.productId);
+    quantities.set(id, (quantities.get(id) ?? 0) + line.quantity);
+  }
+  return Array.from(quantities, ([productId, quantity]) => ({ productId, quantity }));
+}
+
+function migrateSsdReviews() {
+  const oldKey = 'techstore_reviews_v1_' + retiredSsd;
+  const key = 'techstore_reviews_v1_' + builderSsd;
+  type Review = import('./components/ProductDetailsPage').LocalReview;
+  const old = readStorage<Review[]>(oldKey, []);
+  if (!old.length) return;
+  const current = readStorage<Review[]>(key, []);
+  const merged = new Map([...old, ...current].map(review => [review.id, review]));
+  try {
+    localStorage.setItem(key, JSON.stringify([...merged.values()]));
+    localStorage.removeItem(oldKey);
+  } catch { /* Keep the original reviews if storage is unavailable. */ }
+}
+migrateSsdReviews();
+
 // TechStore demo storefront with local admin, inventory and sales state.
 export default function App() {
   const {locale}=useLocale();
   const [products, setProducts] = useState<Product[]>(() => {
     const defaults = catalogProducts as Product[];
-    const stored = readStorage(PRODUCTS_KEY, defaults);
+    const stored = readStorage(PRODUCTS_KEY, defaults).filter(product => product.id !== retiredSsd);
     // Retain users' local demo stock and prices, but repair outdated images and add new SKUs.
     const repaired = stored.map(product => {
       const source = defaults.find(item => item.id === product.id);
@@ -106,14 +137,17 @@ export default function App() {
     });
     return [...repaired, ...defaults.filter(product => !repaired.some(old => old.id === product.id))];
   });
-  const [sales, setSales] = useState<DemoSale[]>(() => readStorage(SALES_KEY, []));
+  const [sales, setSales] = useState<DemoSale[]>(() => readStorage<DemoSale[]>(SALES_KEY, []).map(sale => ({
+    ...sale,
+    items: sale.items.map(item => ({ ...item, productId: currentId(item.productId) })),
+  })));
   const [adminOpen, setAdminOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
-  const [cart, setCart] = useState<CartLine[]>(() => readStorage(CART_KEY, []));
-  const [favorites, setFavorites] = useState<string[]>(() => readStorage(FAVORITES_KEY, []));
+  const [cart, setCart] = useState<CartLine[]>(restoreCart);
+  const [favorites, setFavorites] = useState<string[]>(() => [...new Set(readStorage<string[]>(FAVORITES_KEY, []).map(currentId))]);
   const [category, setCategory] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('featured');
