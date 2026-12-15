@@ -11,7 +11,7 @@ export const catalogProducts = [
     id: 'local-playstation-5', name: 'PlayStation 5 Slim', description: 'Console Sony PlayStation 5 Slim com SSD de 1 TB.',
     details: 'Versão compacta do console da Sony, com carregamento rápido por SSD, recursos de áudio 3D e suporte a jogos em 4K.',
     features: ['SSD de 1 TB', 'Ray Tracing', 'Áudio 3D', 'Compatível com DualSense'],
-    price: 4299.90, original_price: 4799.90, image_url: 'https://images.kabum.com.br/produtos/fotos/527400/console-playstation-5-sony-slim-branco-2-jogos-1000038899_1710512865_gg.jpg',
+    price: 4299.90, original_price: 4799.90, image_url: import.meta.env.BASE_URL + 'images/ps5-slim.png',
     category_id: 'consoles', stock: 7, rating: 4.8, featured: true, created_at: new Date().toISOString(),
   },
   {
