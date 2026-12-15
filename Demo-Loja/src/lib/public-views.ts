@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 // Replace ONLY with the public GoatCounter code (same for every site). Never use an API token.
-const code = 'SUBSTITUIR_CODIGO_GOATCOUNTER';
+const code = 'agonising';
 const origin = 'https://agonisingbasher.github.io';
 
 const publicViews = new Set(['loja', 'produto', 'cupons', 'sobre-nos', 'trabalhe-conosco',
