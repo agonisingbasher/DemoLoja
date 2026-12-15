@@ -18,7 +18,7 @@ export const catalogProducts = [
     id: 'local-nintendo-switch', name: 'Nintendo Switch OLED', description: 'Console híbrido Nintendo Switch com tela OLED.',
     details: 'Console híbrido para jogar na TV ou em modo portátil, com tela OLED de 7 polegadas e controles Joy-Con destacáveis.',
     features: ['Tela OLED de 7 polegadas', 'Modo TV e portátil', 'Joy-Con destacáveis', 'Suporte ajustável'],
-    price: 2299.90, original_price: 2499.90, image_url: 'https://m.media-amazon.com/images/I/7148mbvrbWL.jpg',
+    price: 2299.90, original_price: 2499.90, image_url: import.meta.env.BASE_URL + 'images/switch-oled.webp',
     category_id: 'consoles', stock: 8, rating: 4.7, featured: true, created_at: new Date().toISOString(),
   },
   {
@@ -32,7 +32,7 @@ export const catalogProducts = [
     id: 'local-controle-xbox-series-x', name: 'Controle Xbox Wireless', description: 'Controle sem fio Xbox com textura aderente e botão de compartilhamento.',
     details: 'Controle sem fio compatível com consoles Xbox e computadores Windows. Possui gatilhos texturizados, direcional híbrido e botão dedicado para capturas.',
     features: ['Conexão sem fio', 'Bluetooth', 'Botão Share', 'Compatível com Windows'],
-    price: 399.90, original_price: 449.90, image_url: 'https://www.pbtech.co.nz/imgprod/G/A/GAMMST2032__1.jpg?h=928183771',
+    price: 399.90, original_price: 449.90, image_url: import.meta.env.BASE_URL + 'images/xbox-wireless.webp',
     category_id: 'acessorios', stock: 10, rating: 4.8, featured: false, created_at: new Date().toISOString(),
   },
   {
@@ -46,7 +46,7 @@ export const catalogProducts = [
     id: 'local-headset-hyperx-cloud', name: 'Headset HyperX Cloud II', description: 'Headset gamer com áudio surround virtual e microfone destacável.',
     details: 'Headset voltado para jogos e comunicação, com almofadas confortáveis, estrutura resistente e microfone removível.',
     features: ['Áudio surround virtual 7.1', 'Microfone removível', 'Conexão USB e P2', 'Almofadas confortáveis'],
-    price: 449.90, original_price: 529.90, image_url: 'https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=900&q=85',
+    price: 449.90, original_price: 529.90, image_url: import.meta.env.BASE_URL + 'images/hyperx-cloud-ii.webp',
     category_id: 'perifericos', stock: 9, rating: 4.7, featured: true, created_at: new Date().toISOString(),
   },
   {
@@ -103,21 +103,21 @@ export const catalogProducts = [
     id: 'local-mouse-logitech-g502', name: 'Mouse Gamer Logitech G502 HERO', description: 'Mouse gamer com sensor de alta precisão e pesos ajustáveis.',
     details: 'Mouse gamer com sensor HERO, botões programáveis e sistema de pesos para personalizar a pegada.',
     features: ['Sensor HERO', '11 botões programáveis', 'Pesos ajustáveis', 'Iluminação RGB'],
-    price: 329.90, original_price: 399.90, image_url: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=85',
+    price: 329.90, original_price: 399.90, image_url: import.meta.env.BASE_URL + 'images/logitech-g502-hero.webp',
     category_id: 'perifericos', stock: 12, rating: 4.7, featured: false, created_at: new Date().toISOString(),
   },
   {
     id: 'local-headset-logitech-g435', name: 'Headset Logitech G435', description: 'Headset sem fio leve para jogos e chamadas.',
     details: 'Headset sem fio leve, com conexão de baixa latência e Bluetooth para dispositivos compatíveis.',
     features: ['Conexão sem fio', 'Bluetooth', 'Microfones integrados', 'Design leve'],
-    price: 399.90, original_price: 459.90, image_url: 'https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=900&q=85',
+    price: 399.90, original_price: 459.90, image_url: import.meta.env.BASE_URL + 'images/logitech-g435.webp',
     category_id: 'perifericos', stock: 7, rating: 4.6, featured: false, created_at: new Date().toISOString(),
   },
   {
     id: 'local-controle-switch-pro', name: 'Controle Nintendo Switch Pro', description: 'Controle sem fio para Nintendo Switch.',
     details: 'Controle ergonômico para sessões prolongadas no Nintendo Switch, com sensores de movimento e vibração HD.',
     features: ['Conexão sem fio', 'Vibração HD', 'Sensor de movimento', 'Bateria recarregável'],
-    price: 449.90, original_price: 499.90, image_url: 'https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=900&q=85',
+    price: 449.90, original_price: 499.90, image_url: import.meta.env.BASE_URL + 'images/switch-pro-controller.webp',
     category_id: 'acessorios', stock: 8, rating: 4.8, featured: false, created_at: new Date().toISOString(),
   },
   {
@@ -131,7 +131,7 @@ export const catalogProducts = [
     id: 'local-console-retro', name: 'Console Retrô Portátil', description: 'Console portátil para jogos clássicos (modelo ilustrativo).',
     details: 'Dispositivo portátil fictício para compor o catálogo demonstrativo. Especificações ilustrativas.',
     features: ['Tela portátil', 'Controles integrados', 'Bateria recarregável', 'Design compacto'],
-    price: 299.90, original_price: 359.90, image_url: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=900&q=85',
+    price: 299.90, original_price: 359.90, image_url: import.meta.env.BASE_URL + 'images/retro-portatil.webp',
     category_id: 'consoles', stock: 5, rating: 4.2, featured: false, created_at: new Date().toISOString(),
   },
   {
@@ -152,14 +152,14 @@ export const catalogProducts = [
     id: "local-switch2-pro", name: "Controle Pro para Switch 2", description: "Controle confortável para sessões de jogos no Switch 2.",
     details: "Controle confortável para sessões de jogos no Switch 2. Confira a ficha técnica e compatibilidade antes de comprar. Dados e preços de demonstração.",
     features: ["Conexão sem fio","Botões configuráveis (ilustrativo)","Bateria recarregável","Console compatível"],
-    price: 549.9, original_price: 649.9, image_url: import.meta.env.BASE_URL + 'images/controller.svg',
+    price: 549.9, original_price: 649.9, image_url: import.meta.env.BASE_URL + 'images/switch-2-pro-controller.webp',
     category_id: "acessorios", stock: 15, rating: 4.7, featured: false, created_at: new Date().toISOString(),
   },
   {
     id: "local-switch2-joycon", name: "Par de Controles Switch 2", description: "Par de controles para jogos cooperativos (modelo ilustrativo).",
     details: "Par de controles para jogos cooperativos (modelo ilustrativo). Confira a ficha técnica e compatibilidade antes de comprar. Dados e preços de demonstração.",
     features: ["Par de controles","Ergonomia compacta","Conexão sem fio","Acessório demonstrativo"],
-    price: 599.9, original_price: 699.9, image_url: import.meta.env.BASE_URL + 'images/controller.svg',
+    price: 599.9, original_price: 699.9, image_url: import.meta.env.BASE_URL + 'images/joy-con-2.webp',
     category_id: "acessorios", stock: 12, rating: 4.7, featured: false, created_at: new Date().toISOString(),
   },
   {
