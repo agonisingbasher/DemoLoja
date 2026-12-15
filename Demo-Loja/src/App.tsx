@@ -1,3 +1,4 @@
+import { usePublicViews } from './lib/public-views';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Bell, BadgePercent, CheckCircle2, Cpu, Gift, Heart, Search, ShieldCheck, Sparkles, Truck, X, Zap } from 'lucide-react';
 import { CategoryFilter } from './components/CategoryFilter';
@@ -365,6 +366,12 @@ export default function App() {
     setInfoTopic(null);
     window.scrollTo(0, 0);
   };
+  usePublicViews(
+    authReady && mfaStatus === 'ready' && !adminOpen && !loginOpen && !checkoutOpen &&
+    !accountPage && !confirmEmailPage && !builderOpen,
+    infoTopic ? footerRoutes[infoTopic] : couponsPage ? 'cupons' : selectedProduct ? 'produto' : 'loja'
+  );
+
   // Information and detail pages are first-class views with their own footer.
   if(confirmEmailPage) return <EmailConfirmationPage onBack={closeSpecial} onSuccess={()=>openAccount('profile')}/>;
   if(!authReady && !account?.demo) return <div className="grid min-h-screen place-items-center bg-[#f3f6fb] text-[#0c285a]"><p className="font-black">TechStore · Verificando acesso...</p></div>;
