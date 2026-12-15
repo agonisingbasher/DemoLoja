@@ -145,7 +145,7 @@ export const catalogProducts = [
     id: "local-switch-2", name: "Nintendo Switch 2", description: "Novo console híbrido para experiências em TV e modo portátil (demonstração).",
     details: "Novo console híbrido para experiências em TV e modo portátil (demonstração). Confira a ficha técnica e compatibilidade antes de comprar. Dados e preços de demonstração.",
     features: ["Tela de alta resolução (ilustrativo)","Controles destacáveis","Modo TV e portátil","Compatibilidade: consulte o fabricante"],
-    price: 4399.9, original_price: 4799.9, image_url: import.meta.env.BASE_URL + 'images/switch2.svg',
+    price: 4399.9, original_price: 4799.9, image_url: import.meta.env.BASE_URL + 'images/nintendo-switch-2.webp',
     category_id: "consoles", stock: 9, rating: 4.7, featured: true, created_at: new Date().toISOString(),
   },
   {
