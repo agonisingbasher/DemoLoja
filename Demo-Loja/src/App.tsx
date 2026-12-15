@@ -9,7 +9,6 @@ import { AdminPanel, type DemoSale } from './components/AdminPanel';
 import { FooterInfoPage } from './components/FooterInfoPage';
 import { ProductDetailsPage } from './components/ProductDetailsPage';
 import { PCBuilder } from './components/PCBuilder';
-import { categoryIcons } from './components/CategoryFilter';
 import { CheckoutPage, type CheckoutSubmission } from './components/CheckoutPage';
 import { CouponCenterPage } from './components/CouponCenterPage';
 import { AccountPage } from './components/AccountPage';
@@ -220,9 +219,19 @@ export default function App() {
   useEffect(() => { setPage(1); }, [category, favoritesOnly, search, sort]);
   const pages = Math.max(1, Math.ceil(filteredProducts.length / 9));
   const pagedProducts = filteredProducts.slice((page-1)*9,page*9);
-  const offers = products.filter(product => product.original_price && product.original_price > product.price && product.stock>0).sort((a,b)=>((b.original_price||0)-b.price)-((a.original_price||0)-a.price)).slice(0,4);
-  const favoriteCategories = new Set(products.filter(product=>favorites.includes(product.id)).map(product=>product.category_id));
-  const recommendations = products.filter(product=>product.stock>0).sort((a,b)=>Number(favoriteCategories.has(b.category_id))-Number(favoriteCategories.has(a.category_id)) || b.rating-a.rating).slice(0,4);
+  // Keep the full catalog searchable. Only the two showcase rows skip visible cards.
+  const displayedIds = new Set(pagedProducts.map(product => product.id));
+  const availableHighlights = products.filter(product => product.stock > 0 && !displayedIds.has(product.id));
+  const offers = availableHighlights
+    .filter(product => product.original_price && product.original_price > product.price)
+    .sort((a, b) => ((b.original_price || 0) - b.price) - ((a.original_price || 0) - a.price))
+    .slice(0, 4);
+  offers.forEach(product => displayedIds.add(product.id));
+  const favoriteCategories = new Set(products.filter(product => favorites.includes(product.id)).map(product => product.category_id));
+  const recommendations = availableHighlights
+    .filter(product => !displayedIds.has(product.id))
+    .sort((a, b) => Number(favoriteCategories.has(b.category_id)) - Number(favoriteCategories.has(a.category_id)) || b.rating - a.rating)
+    .slice(0, 4);
 
   const cartProducts = cart
     .map((line) => ({ ...line, product: products.find((product) => product.id === line.productId) }))
@@ -412,13 +421,6 @@ export default function App() {
           </button>
         </div>
 
-
-        <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
-          {([{id:'',name:'Tudo'},...categories]).map(item=>{
-            const Icon=item.id?categoryIcons[item.id]:Sparkles;
-            return <button key={item.id} onClick={()=>setCategory(item.id||null)} aria-pressed={(category||'')===item.id} className={'flex items-center gap-2 rounded-full border px-4 py-3 text-sm font-bold transition '+((category||'')===item.id?'border-orange-600 bg-orange-600 text-white':'border-slate-200 bg-white text-slate-700 hover:border-orange-300 hover:text-orange-700')}><Icon size={17}/>{item.name}</button>;
-          })}
-        </div>
         <div className="grid gap-8 lg:grid-cols-[230px_minmax(0,1fr)]">
           <aside className="space-y-5">
             <CategoryFilter categories={categories} selectedCategory={category} onSelectCategory={setCategory} />
