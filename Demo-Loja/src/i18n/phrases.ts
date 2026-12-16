@@ -2,6 +2,8 @@
 // Keep UI keys as Portuguese originals so routes and API field identifiers never change.
 export type Translation = readonly [string,string,string];
 export const phrases:Record<string,Translation> = {
+'Loja demonstrativa em React e TypeScript: catálogo com filtros, carrinho, pedidos simulados e painel administrativo. Projeto de portfólio, sem transações reais.':['Demo store built with React and TypeScript: catalog with filters, cart, simulated orders and an admin panel. Portfolio project, no real transactions.','Tienda demostrativa en React y TypeScript: catálogo con filtros, carrito, pedidos simulados y panel administrativo. Proyecto de portafolio, sin transacciones reales.','Boutique de démonstration en React et TypeScript : catalogue avec filtres, panier, commandes simulées et panneau d’administration. Projet de portfolio, sans transactions réelles.'],
+'Explorar a loja':['Explore the store','Explorar la tienda','Explorer la boutique'],
 'Português':['Portuguese','Portugués','Portugais'],
 'Espanhol':['Spanish','Español','Espagnol'],
 'Inglês':['English','Inglés','Anglais'],
