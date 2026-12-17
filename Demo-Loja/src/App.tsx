@@ -409,15 +409,6 @@ export default function App() {
         favoritesCount={favorites.length}
         account={account} onAccountClick={openAccount}
       />
-      <section className="portfolio-summary border-b bg-orange-50" aria-label="Resumo do projeto">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <p className="min-w-0 flex-1 basis-72 text-sm leading-6 text-slate-700">{translate('Loja demonstrativa em React e TypeScript: catálogo com filtros, carrinho, pedidos simulados e painel administrativo. Projeto de portfólio, sem transações reais.',locale)}</p>
-          <span className="flex flex-wrap gap-4 text-sm font-bold">
-            <a href="#catalogo" className="text-orange-700 hover:underline">{translate('Explorar a loja',locale)}</a>
-            <a href={'https://agonisingbasher.github.io/personal-website/?lang='+locale} className="text-slate-700 hover:underline">{translate('← Voltar ao meu portfólio',locale)}</a>
-          </span>
-        </div>
-      </section>
       <Hero />
 
       <section className="border-b bg-white py-7">

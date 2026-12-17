@@ -78,7 +78,6 @@ export const details:Record<string,Translation>={
 'Fácil de usar':['Easy to use','Fácil de usar','Facile à utiliser'],
 'Como utilizar seu cupom?':['How do I use a coupon?','¿Cómo usar tu cupón?','Comment utiliser votre coupon ?'],
 'Três etapas para testar os descontos da TechStore.':['Three steps to test TechStore discounts.','Tres pasos para probar los descuentos de TechStore.','Trois étapes pour tester les réductions TechStore.'],
-'Explorar a loja':['Explore the store','Explorar la tienda','Explorer la boutique'],
 'Por que o meu cupom não funcionou?':['Why did my coupon not work?','¿Por qué no funcionó mi cupón?','Pourquoi mon coupon ne fonctionne-t-il pas ?'],
 'Como utilizar um cupom TechStore?':['How do I use a TechStore coupon?','¿Cómo usar un cupón TechStore?','Comment utiliser un coupon TechStore ?'],
 'Posso combinar vários cupons?':['Can I combine coupons?','¿Puedo combinar varios cupones?','Puis-je cumuler plusieurs coupons ?'],
